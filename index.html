@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVERO Digital — Website Developer in Jakarta &amp; Bali | Company Profiles, Landing Pages &amp; SEO</title>
+<meta name="description" content="AVERO Digital is a website developer for company profiles, landing pages and SEO. Websites from Rp 1.500.000. Based in Jakarta & Bali. Book a free consultation.">
+<meta name="theme-color" content="#0a0b0e">
+<meta property="og:title" content="AVERO Digital — Website developer">
+<meta property="og:description" content="Custom web design & development studio based in Jakarta & Bali. Free consultation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%20%3Cdefs%3E%3CclipPath%20id%3D%22fv%22%3E%3Crect%20x%3D%220%22%20y%3D%2210%22%20width%3D%2248%22%20height%3D%2228%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%20%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2211%22%20fill%3D%22%230F1D48%22%2F%3E%20%3Cg%20fill%3D%22none%22%20stroke-width%3D%224.4%22%20stroke-miterlimit%3D%2210%22%20clip-path%3D%22url(%23fv)%22%3E%20%3Cpolyline%20points%3D%2210.5%2C41%2019.8%2C10%2028.2%2C38%2037.5%2C7%22%20stroke%3D%22%23EEECE7%22%2F%3E%3Cpath%20d%3D%22M14.1%2C29H25.5%22%20stroke%3D%22%238FA6E8%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* ==========================================================================
+   AVERO Digital — site styles
+   Mood: near-black editorial with navy accents · condensed serif display · mono UI labels · hairlines
+   ========================================================================== */
+:root{
+  --ink:#0a0b0e;            /* page base — near black */
+  --navy:#0f1d48;           /* brand navy — favicon, deep fills */
+  --navy-2:#13234f;
+  --royal:#1f3a8f;          /* dark navy — buttons, hover fills (bone text 8.7:1) */
+  --sky:#8fa6e8;            /* muted highlight blue — italics, dots (8:1 on ink) */
+  --bone:#eeece7;           /* primary text */
+  --stone:#9b9da4;          /* secondary text, cool grey — 7:1 on ink */
+  --line:rgba(214,218,230,.14);
+  --line-strong:rgba(214,218,230,.40);
+  --bar:var(--sky);         /* colour of the A crossbar in the logo */
+
+  --serif:'Instrument Serif','Times New Roman',serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-in-out:cubic-bezier(.65,0,.35,1);
+  --pad:clamp(16px,3.2vw,40px);
+  --nav-h:72px;
+
+  --z-bg:0; --z-content:2; --z-float:55; --z-nav:50; --z-trail:60; --z-menu:70; --z-loader:100;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--ink)}
+body{
+  margin:0;min-height:100dvh;
+  background:radial-gradient(130% 95% at 50% 35%,#1c1e25 0%,#121318 48%,var(--ink) 100%) var(--ink);
+  color:var(--bone);font-family:var(--mono);font-size:15px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+}
+img,svg,canvas{display:block}
+a{color:inherit;text-decoration:none}
+p,h1,h2,h3,ol,ul,dl,dd,figure{margin:0;padding:0}
+ol,ul{list-style:none}
+em{font-style:italic;text-transform:none}
+::selection{background:var(--royal);color:var(--bone)}
+
+:focus-visible{outline:2px solid var(--sky);outline-offset:4px;border-radius:2px}
+.skip{position:fixed;left:var(--pad);top:12px;z-index:200;padding:10px 14px;background:var(--bone);color:var(--ink);transform:translateY(-200%);transition:transform .2s}
+.skip:focus{transform:none}
+
+/* ---------- background layers ---------- */
+.bg-glow{
+  position:fixed;left:50%;top:42%;z-index:var(--z-bg);pointer-events:none;
+  width:130vmax;height:130vmax;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(40,66,150,.10),rgba(31,58,143,.03) 45%,transparent 70%);
+  transform:translate(-50%,-50%) translate3d(var(--gx,0px),var(--gy,0px),0);
+}
+#bg{position:fixed;inset:0;z-index:var(--z-bg);pointer-events:none;width:100%;height:100%}
+.grain{
+  position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(6) infinite;
+}
+@keyframes grain{
+  0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}
+  60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}
+}
+#trail{position:fixed;inset:0;z-index:var(--z-trail);pointer-events:none;width:100%;height:100%;mix-blend-mode:difference}
+
+main,.footer{position:relative;z-index:var(--z-content)}
+
+/* ---------- shared type ---------- */
+.label{font-family:var(--mono);font-size:12.5px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--stone);line-height:1.5}
+.label-bright{color:var(--bone)}
+.display{font-family:var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:-.005em;line-height:.88}
+.copy{max-width:58ch;color:var(--bone);font-size:15px}
+.copy-muted{color:var(--stone)}
+
+.line{display:block;overflow:hidden;padding:0 .06em .04em;margin:0 -.06em}
+.line > span{display:inline-block;will-change:transform}
+
+/* ---------- buttons & links ---------- */
+.btn-frame{
+  display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:44px;padding:0 18px;
+  border:1px solid var(--line-strong);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+  position:relative;overflow:hidden;isolation:isolate;cursor:pointer;background:transparent;color:var(--bone);font-family:var(--mono);
+  transition:color .35s var(--ease-out),border-color .35s var(--ease-out);
+}
+.btn-frame::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bone);transform:scaleY(0);transform-origin:bottom;transition:transform .45s var(--ease-out)}
+.btn-frame:hover{color:var(--ink);border-color:var(--bone)}
+.btn-frame:hover::before{transform:scaleY(1)}
+.btn-frame.lg{min-height:64px;padding:0 32px;font-size:14px}
+.btn-frame.solid,.nav .nav-cta{background:var(--royal);color:var(--bone);border-color:var(--royal)}
+.btn-frame.solid::before,.nav .nav-cta::before{background:var(--bone)}
+.btn-frame.solid:hover,.nav .nav-cta:hover{color:var(--ink);border-color:var(--bone)}
+.btn-frame svg{width:18px;height:18px;flex:none}
+
+.icon-btn{display:inline-grid;place-items:center;width:52px;height:52px;flex:none;border:1px solid var(--line-strong);transition:background-color .3s,color .3s,border-color .3s}
+.icon-btn:hover{background:var(--royal);color:var(--bone);border-color:var(--royal)}
+.icon-btn svg{width:20px;height:20px}
+
+.link-u{position:relative;display:inline-block}
+.link-u::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease-out)}
+.link-u:hover::after{transform:scaleX(1);transform-origin:left}
+.arrow{display:inline-block;transition:transform .35s var(--ease-out)}
+a:hover .arrow{transform:translate(2px,-2px)}
+
+[data-magnetic]{will-change:transform;transition:transform .5s var(--ease-out),color .35s var(--ease-out),border-color .35s var(--ease-out),background-color .3s}
+
+/* corner brackets */
+.corners{position:absolute;pointer-events:none}
+.corners i{position:absolute;width:14px;height:14px;border:1px solid var(--line-strong)}
+.corners i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
+.corners i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.corners i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
+.corners i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+
+/* ---------- loader ---------- */
+.loader{display:none}
+html.js .loader{
+  position:fixed;inset:0;z-index:var(--z-loader);display:grid;place-items:center;background:var(--ink);
+  transition:clip-path 1s var(--ease-in-out);clip-path:inset(0 0 0 0);
+}
+.loader.done{clip-path:inset(0 0 100% 0)}
+.loader-mark{width:clamp(72px,10vw,120px);height:auto;color:var(--bone)}
+.loader-mark *{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s var(--ease-out) forwards}
+.loader-mark path{animation-delay:.55s;animation-duration:.5s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.loader-meta{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--pad) + 12px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.loader-bar{position:absolute;left:0;right:0;bottom:-12px;height:1px;background:var(--line)}
+.loader-bar span{display:block;height:100%;background:var(--sky);transform-origin:left;transform:scaleX(var(--p,0))}
+.loader-count{font-family:var(--serif);font-size:clamp(3rem,8vw,6rem);line-height:.8;font-variant-numeric:tabular-nums}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:var(--z-nav);height:var(--nav-h);
+  display:flex;align-items:center;gap:24px;padding:0 var(--pad);
+  transition:background-color .4s,border-color .4s;border-bottom:1px solid transparent;
+}
+.nav.scrolled{background:rgba(10,11,14,.66);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.nav-logo{display:flex;align-items:center;min-height:44px;color:var(--bone)}
+.nav-logo svg{width:104px;height:auto}
+.nav-section{margin-left:8px;padding-left:24px;border-left:1px solid var(--line);min-width:14ch}
+.nav-links{display:flex;gap:28px;margin-left:auto}
+.nav-links a{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--stone);padding:12px 0;transition:color .25s}
+.nav-links a:hover,.nav-links a[aria-current="true"]{color:var(--bone)}
+.nav-toggle{display:none}
+
+.menu{
+  position:fixed;inset:0;z-index:var(--z-menu);background:var(--ink);
+  display:flex;flex-direction:column;justify-content:center;gap:8px;padding:var(--pad);padding-top:calc(var(--nav-h) + 24px);
+}
+.menu[hidden]{display:none}
+.menu a.menu-link{font-family:var(--serif);font-size:clamp(3rem,14vw,5rem);line-height:1;text-transform:uppercase;padding:6px 0;border-bottom:1px solid var(--line)}
+.menu .label{margin-top:24px}
+.menu-close{position:absolute;top:14px;right:var(--pad)}
+
+@media (max-width:960px){
+  .nav-links,.nav-section{display:none}
+  .nav .nav-cta{margin-left:auto}
+  .nav-toggle{display:inline-flex}
+}
+@media (max-width:480px){ .nav .nav-cta{display:none} .nav-toggle{margin-left:auto} }
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;min-height:100svh;padding:calc(var(--nav-h) + 12px) var(--pad) var(--pad);
+  display:grid;grid-template-rows:auto 1fr auto auto;gap:clamp(20px,3.5vh,44px);
+}
+.hero-frame{inset:calc(var(--nav-h) + 4px) var(--pad) var(--pad)}
+.hero-kicker{display:flex;justify-content:center;padding-top:clamp(12px,3vh,32px)}
+.badge{display:inline-flex;align-items:center;gap:10px;min-height:36px;padding:0 14px;border:1px solid var(--line-strong);border-radius:999px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;transition:background-color .3s,color .3s}
+.badge{background:rgba(31,58,143,.22)}
+.badge:hover{background:var(--royal);color:var(--bone);border-color:var(--royal)}
+.hero-head{align-self:center;text-align:center;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.2vw,28px)}
+.hero-title{font-size:clamp(2.6rem,9.2vw,9.5rem)}
+.hero-title em,.statement em,.contact-title em{color:var(--sky)}
+.hero-title em{font-size:1.04em;letter-spacing:-.01em;padding-right:.04em}
+.hero-sub{font-family:var(--serif);font-weight:400;text-transform:uppercase;font-size:clamp(1.25rem,2.6vw,2.4rem);line-height:1.1;letter-spacing:.01em;color:var(--stone);text-wrap:balance}
+.hero-sub em{color:var(--sky)}
+.price-tag{
+  display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;
+  margin-top:clamp(6px,1.2vw,14px);min-height:48px;padding:8px 18px;
+  border:1px solid var(--line-strong);background:rgba(31,58,143,.22);
+  transition:background-color .35s var(--ease-out),border-color .35s var(--ease-out);
+}
+.price-tag .price{font-family:var(--serif);font-size:clamp(1.35rem,2vw,1.8rem);line-height:1;color:var(--bone);font-variant-numeric:lining-nums}
+.price-tag:hover{background:var(--royal);border-color:var(--royal)}
+.price-tag:hover .label{color:var(--bone)}
+@media (max-width:480px){.price-tag{gap:10px;padding:8px 14px}.price-tag .arrow{display:none}}
+.hero-sub .hero-for{font-size:1.25em;line-height:1;margin-bottom:.12em}
+.hero-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:0 20px}
+.hero-meta > div{display:flex;flex-direction:column;gap:2px}
+.hero-meta .brand-tag{display:flex;align-items:center;gap:10px;flex-direction:row;color:var(--bone);font-weight:500}
+.sq{width:10px;height:10px;background:var(--sky);flex:none}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sky);box-shadow:0 0 8px rgba(143,166,232,.55);margin-right:8px;vertical-align:1px;animation:pulse 2.4s var(--ease-in-out) infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.clock{font-variant-numeric:tabular-nums}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 20px 20px}
+.hero-foot .intro{display:flex;align-items:flex-end;gap:20px;max-width:48ch}
+.hero-foot .intro p{font-size:13px;line-height:1.55;text-transform:uppercase;letter-spacing:.04em}
+.hero-foot .right{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.readout{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:960px){
+  .hero-meta{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px;padding:0 12px}
+  .hero-foot{flex-direction:column;align-items:flex-start;padding:0 12px 12px}
+  .hero-foot .right{align-items:flex-start}
+  .hero-foot .readout{display:none}
+}
+
+/* ---------- sections ---------- */
+.section{position:relative;padding:clamp(96px,14vw,200px) var(--pad)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:clamp(28px,4vw,48px)}
+
+/* about / statement */
+.statement{font-size:clamp(2.2rem,5.6vw,5.6rem);text-align:center;max-width:22ch;margin:0 auto;line-height:.98}
+.statement .inline-mark{display:inline-block;width:.8em;height:.8em;vertical-align:-.06em;margin:0 .06em;border:1px solid var(--line-strong);border-radius:50%;padding:.12em;color:var(--bone)}
+.statement .inline-mark svg{width:100%;height:100%}
+.about-cols{display:grid;grid-template-columns:1fr 1.4fr;gap:32px;max-width:1100px;margin:clamp(56px,8vw,112px) auto 0;align-items:start}
+.about-cols .copy + .copy{margin-top:16px}
+@media (max-width:760px){.about-cols{grid-template-columns:1fr}}
+
+/* marquee */
+.marquee{position:relative;z-index:var(--z-content);border-block:1px solid var(--line);overflow:hidden;padding:clamp(14px,2vw,22px) 0;user-select:none}
+.marquee-track{display:flex;width:max-content;will-change:transform}
+.marquee-group{display:flex;align-items:center;flex:none}
+.marquee-item{display:flex;align-items:center;gap:clamp(20px,3vw,40px);padding-right:clamp(20px,3vw,40px);font-family:var(--serif);text-transform:uppercase;font-size:clamp(2.4rem,6vw,5.4rem);line-height:1;white-space:nowrap}
+.marquee-item:nth-child(even){font-style:italic;text-transform:none;color:var(--sky)}
+.marquee-item svg{width:.55em;height:.55em;color:var(--bone)}
+
+/* services */
+.svc{
+  position:relative;isolation:isolate;display:grid;grid-template-columns:72px minmax(0,1.25fr) minmax(0,1fr) 32px;
+  align-items:center;gap:24px;padding:clamp(22px,3vw,36px) 12px;border-bottom:1px solid var(--line);
+  transition:color .45s var(--ease-out);
+}
+.svc::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,var(--royal),var(--navy-2));transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease-out)}
+.svc:hover{color:var(--bone)}
+.svc:hover::before{transform:scaleY(1)}
+.svc:hover .label,.svc:hover .svc-desc{color:rgba(238,236,231,.85)}
+.svc-name{font-family:var(--serif);font-weight:400;text-transform:uppercase;font-size:clamp(2rem,4.4vw,4.2rem);line-height:.92}
+.svc-desc{color:var(--stone);font-size:14px;max-width:42ch;transition:color .45s}
+.svc-arrow{justify-self:end;width:22px;height:22px;transition:transform .45s var(--ease-out)}
+.svc:hover .svc-arrow{transform:rotate(45deg)}
+@media (max-width:760px){
+  .svc{grid-template-columns:40px 1fr;row-gap:10px}
+  .svc-desc{grid-column:2}
+  .svc-arrow{display:none}
+}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-left:1px solid var(--line)}
+.step{position:relative;padding:28px 24px 36px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:14px;min-height:360px}
+.step-num{font-family:var(--serif);font-style:italic;font-size:clamp(4rem,7vw,6.5rem);line-height:.8;color:var(--sky)}
+.step h3{font-family:var(--serif);font-weight:400;text-transform:uppercase;font-size:clamp(1.8rem,2.6vw,2.6rem);line-height:1;margin-top:auto}
+.step p{color:var(--stone);font-size:14px}
+.step .free{display:inline-block;align-self:flex-start;padding:2px 8px;border:1px solid var(--royal);background:var(--royal);border-radius:999px;color:var(--bone)}
+@media (max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step{border-bottom:1px solid var(--line);min-height:300px}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}.step{min-height:0}.step h3{margin-top:24px}}
+
+/* contact */
+.contact{text-align:center;padding-bottom:clamp(64px,8vw,120px)}
+.contact-title{font-size:clamp(3.4rem,12vw,12.5rem);margin:clamp(20px,3vw,40px) 0 clamp(28px,4vw,48px)}
+.contact-sub{max-width:52ch;margin:0 auto clamp(32px,4vw,48px);color:var(--stone)}
+.contact-ctas{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.contact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;text-align:left;margin-top:clamp(56px,8vw,112px);padding-top:28px;border-top:1px solid var(--line)}
+.contact-grid > div{display:flex;flex-direction:column;gap:8px;min-width:0}
+.contact-grid a,.contact-grid .val{font-family:var(--serif);font-size:clamp(1.35rem,2vw,1.9rem);line-height:1.15;overflow-wrap:anywhere;align-self:flex-start}
+@media (max-width:1000px){.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.contact-grid{grid-template-columns:1fr}}
+
+/* floating whatsapp */
+.wa-float{
+  position:fixed;right:var(--pad);bottom:var(--pad);z-index:var(--z-float);
+  display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 16px;border-radius:999px;
+  background:var(--royal);color:var(--bone);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;
+  box-shadow:0 12px 32px rgba(0,0,0,.5);
+  transition:transform .5s var(--ease-out),opacity .5s var(--ease-out),box-shadow .3s;
+}
+.wa-float svg{width:20px;height:20px;flex:none}
+.wa-float:hover{box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 0 4px rgba(143,166,232,.25)}
+.wa-float{opacity:0;transform:translateY(16px);pointer-events:none}
+.wa-float:focus-visible{opacity:1;transform:none;pointer-events:auto}
+body.is-ready .wa-float.show{opacity:1;transform:none;pointer-events:auto}
+@media (max-width:560px){.wa-float .wa-text{display:none}.wa-float{padding:0;width:56px;height:56px;justify-content:center}}
+
+/* footer */
+.footer{padding:0 var(--pad) var(--pad);overflow:hidden}
+.footer-wordmark{width:100%;height:auto;color:var(--bone);margin:0 auto;padding-top:clamp(16px,3vw,40px)}
+.footer-meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;margin-top:clamp(20px,3vw,40px);border-top:1px solid var(--line)}
+.footer-meta a{display:inline-flex;align-items:center;min-height:24px}
+
+/* ---------- motion states (only when JS confirmed running) ---------- */
+html.motion .hero .line > span{transform:translateY(108%);transition:transform 1.3s var(--ease-out)}
+html.motion .price-tag{opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out),background-color .35s,border-color .35s}
+body.is-ready .price-tag{opacity:1;transform:none;transition-delay:.3s,.3s,0s,0s}
+html.motion .hero-sub .line:nth-child(1) > span{transition-delay:.14s}
+html.motion .hero-sub .line:nth-child(2) > span{transition-delay:.22s}
+html.motion .hero-meta > div,html.motion .hero-foot > *,html.motion .hero-kicker{opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+html.motion .hero-frame i{opacity:0;transition:opacity .8s .4s}
+body.is-ready .hero .line > span{transform:none}
+body.is-ready .hero-meta > div,body.is-ready .hero-foot > *,body.is-ready .hero-frame i,body.is-ready .hero-kicker{opacity:1;transform:none}
+body.is-ready .hero-kicker{transition-delay:.25s}
+body.is-ready .hero-meta > div:nth-child(1){transition-delay:.35s}
+body.is-ready .hero-meta > div:nth-child(2){transition-delay:.42s}
+body.is-ready .hero-meta > div:nth-child(3){transition-delay:.49s}
+body.is-ready .hero-meta > div:nth-child(4){transition-delay:.56s}
+body.is-ready .hero-foot > *{transition-delay:.65s}
+
+html.motion [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease-out),transform 1.1s var(--ease-out)}
+html.motion [data-reveal].in{opacity:1;transform:none}
+html.motion [data-reveal-lines] .line > span{transform:translateY(108%);transition:transform 1.2s var(--ease-out)}
+html.motion [data-reveal-lines].in .line > span{transform:none}
+html.motion [data-reveal-lines].in .line:nth-child(2) > span{transition-delay:.08s}
+html.motion [data-reveal-lines].in .line:nth-child(3) > span{transition-delay:.16s}
+html.motion .footer-wordmark{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.6s var(--ease-out)}
+html.motion .footer-wordmark.in{stroke-dashoffset:0}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .grain{animation:none}
+}
+
+</style>
+<script>
+  // Mark JS as available before first paint; failsafe reveals the page if main.js never runs.
+  document.documentElement.classList.replace('no-js', 'js');
+  setTimeout(function () { document.body.classList.remove('is-loading'); document.body.classList.add('is-ready'); var l = document.querySelector('.loader'); if (l) l.classList.add('done'); }, 5000);
+</script>
+</head>
+<body class="is-loading">
+
+<!-- Logo symbols (shared by nav, statement, marquee, footer) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="wm-band"><rect x="-10" y="0" width="200" height="40"/></clipPath>
+    <clipPath id="mk-band"><rect x="0" y="10" width="48" height="28"/></clipPath>
+    <symbol id="avero-wordmark" viewBox="-4 -4 175 48">
+      <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-miterlimit="10">
+        <g clip-path="url(#wm-band)">
+          <polyline pathLength="1" points="-1.2,44 12,0 24,40 37.2,-4"/>
+          <path pathLength="1" d="M3.9,27H20.1" style="stroke:var(--bar,currentColor)"/>
+          <path pathLength="1" d="M53.3,0V40"/><path pathLength="1" d="M51.7,1.6H72.7"/><path pathLength="1" d="M51.7,20H69.7"/><path pathLength="1" d="M51.7,38.4H72.7"/>
+          <path pathLength="1" d="M88.3,0V40"/><path pathLength="1" d="M86.7,1.6H99.7A9.2,9.2 0 0 1 99.7,20H86.7"/><path pathLength="1" d="M98.7,20L111.4,44"/>
+        </g>
+        <circle pathLength="1" cx="145.7" cy="20" r="19.6"/>
+      </g>
+    </symbol>
+    <symbol id="avero-mark" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="3.6" stroke-miterlimit="10" clip-path="url(#mk-band)">
+        <polyline points="10.5,41 19.8,10 28.2,38 37.5,7"/><path d="M14.1,29H25.5" style="stroke:var(--bar,currentColor)"/>
+      </g>
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5Z"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8.6 10.2h6.8M8.6 13.6h4.4"/>
+    </symbol>
+    <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 4v16M5 13l7 7 7-7"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="loader" aria-hidden="true">
+  <svg class="loader-mark" viewBox="0 0 48 48">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-miterlimit="10" clip-path="url(#mk-band)">
+      <polyline pathLength="1" points="10.5,41 19.8,10 28.2,38 37.5,7"/><path pathLength="1" d="M14.1,29H25.5" style="stroke:var(--bar,currentColor)"/>
+    </g>
+  </svg>
+  <div class="loader-meta">
+    <span class="label">AVERO Digital<br>Jakarta &amp; Bali</span>
+    <span class="loader-count">000</span>
+    <div class="loader-bar"><span></span></div>
+  </div>
+</div>
+
+<div class="bg-glow" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="trail" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a href="#top" class="nav-logo" aria-label="AVERO Digital, back to top">
+    <svg viewBox="-4 -4 175 48" aria-hidden="true"><use href="#avero-wordmark"/></svg>
+  </a>
+  <span class="nav-section label" aria-hidden="true">(01) Index</span>
+  <nav aria-label="Primary">
+    <ul class="nav-links">
+      <li><a href="#about">Studio</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="btn-frame nav-cta" href="#contact" data-magnetic>Free consultation</a>
+  <button class="btn-frame nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <button class="btn-frame menu-close" type="button">Close</button>
+  <a class="menu-link" href="#about">Studio</a>
+  <a class="menu-link" href="#services">Services</a>
+  <a class="menu-link" href="#process">Process</a>
+  <a class="menu-link" href="#contact">Contact</a>
+  <p class="label">Jakarta &amp; Bali · Free consultation</p>
+</div>
+
+<main id="main">
+
+  <!-- 01 HERO -->
+  <section class="hero" id="top" data-label="(01) Index">
+    <div class="corners hero-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+    <div class="hero-kicker">
+      <a class="badge" href="#contact"><span class="dot" aria-hidden="true"></span>Free consultation — book yours</a>
+    </div>
+
+    <div class="hero-head">
+      <h1 class="hero-title display">
+        <span class="line"><span>Website developer</span></span>
+      </h1>
+      <p class="hero-sub">
+        <span class="line hero-for"><span><em>for</em></span></span>
+        <span class="line"><span>company profiles, landing pages <em>&amp;</em> SEO</span></span>
+      </p>
+      <a class="price-tag" href="#contact">
+        <span class="label">Websites starting from</span>
+        <span class="price">Rp 1.500.000</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <div class="hero-meta">
+      <div><span class="label">(Web)</span><span class="label label-bright">Design &amp; development studio</span></div>
+      <div><span class="label">Based in Jakarta &amp; Bali</span><span class="label label-bright clock" data-clock>JKT --:-- · BALI --:--</span></div>
+      <div><span class="brand-tag label"><span class="sq" aria-hidden="true"></span>AVERO Digital</span><span class="label">Founded by Steven Lee</span></div>
+      <div><span class="label">Status</span><span class="label label-bright"><span class="dot" aria-hidden="true"></span>Taking new projects</span></div>
+    </div>
+
+    <div class="hero-foot">
+      <div class="intro">
+        <a class="icon-btn" href="#about" aria-label="Scroll to the studio section" data-magnetic><svg aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+        <p>Custom websites, engineered to perform — and designed to be remembered.</p>
+      </div>
+      <div class="right">
+        <span class="label readout" aria-hidden="true" data-readout>X 0000 · Y 0000</span>
+        <a class="label label-bright link-u" data-wa href="https://wa.me/6281586525868?text=Hi%20Avero!!!%20I%20want%20to%20create%20a%20website%20for%20my%20business!%0ACould%20we%20set%20up%20a%20free%20consultation%20to%20talk%20about%20it%3F" target="_blank" rel="noopener">Chat on WhatsApp <span class="arrow">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 STUDIO -->
+  <section class="section about" id="about" data-label="(02) Studio">
+    <p class="label" style="text-align:center;margin-bottom:28px" data-reveal>(02) — The studio</p>
+    <h2 class="statement display" data-reveal-lines>
+      <span class="line"><span>We design &amp; build</span></span>
+      <span class="line"><span><span class="inline-mark" aria-hidden="true"><svg><use href="#avero-mark"/></svg></span> websites for brands</span></span>
+      <span class="line"><span>that <em>refuse</em> to blend in.</span></span>
+    </h2>
+    <div class="about-cols">
+      <p class="label" data-reveal>— Pixel by pixel,<br>line by line.</p>
+      <div data-reveal>
+        <p class="copy">AVERO Digital is an independent web development studio founded by Steven Lee, working from Jakarta and Bali with businesses everywhere. We take you from first idea to launch day: strategy, interface design, front-end engineering and the motion details people remember.</p>
+        <p class="copy copy-muted">No templates and no bloat — just fast, accessible websites built to grow with your business. Every project starts with a free consultation.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span class="marquee-item">Websites<svg><use href="#avero-mark"/></svg></span>
+        <span class="marquee-item">web apps<svg><use href="#avero-mark"/></svg></span>
+        <span class="marquee-item">E-commerce<svg><use href="#avero-mark"/></svg></span>
+        <span class="marquee-item">landing pages<svg><use href="#avero-mark"/></svg></span>
+        <span class="marquee-item">Motion<svg><use href="#avero-mark"/></svg></span>
+        <span class="marquee-item">free consultation<svg><use href="#avero-mark"/></svg></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 SERVICES -->
+  <section class="section services" id="services" data-label="(03) Services">
+    <header class="sec-head" data-reveal>
+      <p class="label">(03) — Services</p>
+      <p class="label">Five ways we help</p>
+    </header>
+    <ol class="svc-list">
+      <li class="svc" data-reveal><span class="label">01</span><h3 class="svc-name">Business websites</h3><p class="svc-desc">Custom-designed, easy-to-edit sites that load fast, rank well and turn visitors into customers.</p><svg class="svc-arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg></li>
+      <li class="svc" data-reveal><span class="label">02</span><h3 class="svc-name">Landing pages</h3><p class="svc-desc">Focused, high-converting pages for launches, campaigns and ads — live in days, not months.</p><svg class="svc-arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg></li>
+      <li class="svc" data-reveal><span class="label">03</span><h3 class="svc-name">E-commerce</h3><p class="svc-desc">Online stores built for smooth checkout, with local payment options and simple product management.</p><svg class="svc-arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg></li>
+      <li class="svc" data-reveal><span class="label">04</span><h3 class="svc-name">Web apps</h3><p class="svc-desc">Booking systems, dashboards and client portals — custom tools that save your team hours every week.</p><svg class="svc-arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg></li>
+      <li class="svc" data-reveal><span class="label">05</span><h3 class="svc-name">Care &amp; growth</h3><p class="svc-desc">Hosting, updates, speed and SEO check-ups, so your site keeps performing long after launch.</p><svg class="svc-arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg></li>
+    </ol>
+  </section>
+
+  <!-- 04 PROCESS -->
+  <section class="section process" id="process" data-label="(04) Process">
+    <header class="sec-head" data-reveal>
+      <p class="label">(04) — Process</p>
+      <p class="label">From hello to launch</p>
+    </header>
+    <ol class="steps">
+      <li class="step" data-reveal><span class="step-num">01</span><span class="label free">Free</span><h3>Consult</h3><p>A free consultation to understand your business, goals and budget. You leave with clear next steps — no strings attached.</p></li>
+      <li class="step" data-reveal><span class="step-num">02</span><h3>Design</h3><p>Structure, look and feel, designed around your brand and reviewed together until it feels unmistakably yours.</p></li>
+      <li class="step" data-reveal><span class="step-num">03</span><h3>Build</h3><p>Clean, fast, mobile-first code with the motion details that make people stay — and remember.</p></li>
+      <li class="step" data-reveal><span class="step-num">04</span><h3>Launch</h3><p>Testing, go-live and a handover you can actually use. Ongoing care whenever you need it.</p></li>
+    </ol>
+  </section>
+
+  <!-- 05 CONTACT -->
+  <section class="section contact" id="contact" data-label="(05) Contact">
+    <p class="label" data-reveal>(05) — Free consultation</p>
+    <h2 class="contact-title display" data-reveal-lines>
+      <span class="line"><span>Let’s build</span></span>
+      <span class="line"><span><em>something</em> iconic</span></span>
+    </h2>
+    <p class="contact-sub" data-reveal>Tell us about your business. Websites start from Rp 1.500.000, and your first consultation is free — we'll talk goals, timeline and budget, and you'll get honest advice either way.</p>
+    <div class="contact-ctas" data-reveal>
+      <a class="btn-frame lg solid" data-magnetic data-wa href="https://wa.me/6281586525868?text=Hi%20Avero!!!%20I%20want%20to%20create%20a%20website%20for%20my%20business!%0ACould%20we%20set%20up%20a%20free%20consultation%20to%20talk%20about%20it%3F" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-chat"/></svg>Chat on WhatsApp
+      </a>
+      <a class="btn-frame lg" data-magnetic href="mailto:steven.leee18@gmail.com?subject=Free%20consultation%20%E2%80%94%20new%20website&amp;body=Hi%20Avero!!!%20I%20want%20to%20create%20a%20website%20for%20my%20business!">Email us <span class="arrow">↗</span></a>
+    </div>
+
+    <div class="contact-grid">
+      <div data-reveal><p class="label">WhatsApp</p><a class="link-u" data-wa href="https://wa.me/6281586525868?text=Hi%20Avero!!!%20I%20want%20to%20create%20a%20website%20for%20my%20business!%0ACould%20we%20set%20up%20a%20free%20consultation%20to%20talk%20about%20it%3F" target="_blank" rel="noopener">+62 815-8652-5868</a></div>
+      <div data-reveal><p class="label">Email</p><a class="link-u" href="mailto:steven.leee18@gmail.com?subject=Free%20consultation%20%E2%80%94%20new%20website">steven.leee18@gmail.com</a></div>
+      <div data-reveal><p class="label">LinkedIn</p><a class="link-u" href="https://www.linkedin.com/in/steven-lee-9b10a332b/" target="_blank" rel="noopener">Steven Lee <span class="arrow">↗</span></a></div>
+      <div data-reveal><p class="label">Studios</p><span class="val">Jakarta &amp; Bali</span><span class="label clock" data-clock>JKT --:-- · BALI --:--</span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <svg class="footer-wordmark" viewBox="-4 -4 175 48" role="img" aria-label="AVERO"><use href="#avero-wordmark"/></svg>
+  <div class="footer-meta">
+    <span class="label">© 2026 AVERO Digital</span>
+    <span class="label">Jakarta &amp; Bali · Indonesia</span>
+    <a class="label link-u" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa href="https://wa.me/6281586525868?text=Hi%20Avero!!!%20I%20want%20to%20create%20a%20website%20for%20my%20business!%0ACould%20we%20set%20up%20a%20free%20consultation%20to%20talk%20about%20it%3F" target="_blank" rel="noopener" aria-label="Chat with AVERO on WhatsApp (opens in a new tab)">
+  <svg aria-hidden="true"><use href="#i-chat"/></svg><span class="wa-text">WhatsApp · Free consult</span>
+</a>
+
+<script>
+/* AVERO Digital — interactions & motion */
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const body = document.body;
+  const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = reduceMQ.matches;
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!reduce) root.classList.add('motion');
+
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  /* ---------------- pointer state ---------------- */
+  const pointer = { x: innerWidth / 2, y: innerHeight * 0.42, active: false, seen: false };
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
+    if (!pointer.seen) { pointer.seen = true; trail && trail.reset(pointer.x, pointer.y); }
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { pointer.active = false; });
+  addEventListener('blur', () => { pointer.active = false; });
+
+  /* ---------------- loader ---------------- */
+  const loader = document.querySelector('.loader');
+  let ready = false;
+  function finishLoad() {
+    if (ready) return; ready = true;
+    body.classList.remove('is-loading');
+    body.classList.add('is-ready');
+    if (loader) { loader.classList.add('done'); setTimeout(() => loader.remove(), 1100); }
+  }
+  if (!loader || reduce) {
+    finishLoad();
+  } else {
+    const count = loader.querySelector('.loader-count');
+    const bar = loader.querySelector('.loader-bar');
+    const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+    let fontsDone = false; fonts.then(() => { fontsDone = true; });
+    const start = performance.now(); const MIN = 1250;
+    const step = (now) => {
+      const t = clamp((now - start) / MIN, 0, 1);
+      const p = fontsDone ? 1 - Math.pow(1 - t, 3) : Math.min(0.9, 1 - Math.pow(1 - t, 3));
+      count.textContent = String(Math.round(p * 100)).padStart(3, '0');
+      bar.style.setProperty('--p', p.toFixed(3));
+      if (p >= 1) setTimeout(finishLoad, 180); else requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    loader.addEventListener('click', finishLoad);
+    setTimeout(finishLoad, 3500); // never hold visitors hostage
+  }
+
+  /* ---------------- background: flowing contour lines ---------------- */
+  const bg = document.getElementById('bg');
+  const glow = document.querySelector('.bg-glow');
+  const bctx = bg.getContext('2d');
+  let W = 0, H = 0, dpr = 1;
+  const sp = { x: pointer.x, y: pointer.y, f: 0 };  // smoothed pointer + influence
+
+  function resizeBg() {
+    dpr = Math.min(devicePixelRatio || 1, 1.5);
+    W = innerWidth; H = innerHeight;
+    bg.width = Math.round(W * dpr); bg.height = Math.round(H * dpr);
+    bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (trail) trail.resize();
+    if (reduce) drawBg(0);
+  }
+
+  function drawBg(t) {
+    bctx.clearRect(0, 0, W, H);
+    const gap = W < 700 ? 30 : 26;
+    const count = Math.ceil(H / gap) + 4;
+    const step = W < 700 ? 22 : 16;
+    const scrollPhase = scrollY * 0.0016;
+    const sigma2 = 2 * 150 * 150;
+    bctx.lineWidth = 1;
+    for (let i = 0; i < count; i++) {
+      const baseY = (i - 2) * gap;
+      // lines brighten slightly near the middle of the viewport
+      const mid = 1 - Math.abs(baseY / H - 0.45) * 1.3;
+      bctx.strokeStyle = `rgba(200,208,230,${(0.035 + 0.055 * clamp(mid, 0, 1)).toFixed(3)})`;
+      bctx.beginPath();
+      for (let x = -step; x <= W + step; x += step) {
+        let y = baseY
+          + Math.sin(x * 0.0040 + t * 0.00026 + i * 0.42 + scrollPhase) * 10
+          + Math.sin(x * 0.0105 - t * 0.00038 + i * 0.19) * 4;
+        if (sp.f > 0.001) {
+          const dx = x - sp.x, dy = y - sp.y;
+          const g = Math.exp(-(dx * dx + dy * dy) / sigma2);
+          y += Math.sign(dy || 1) * g * 34 * sp.f;
+        }
+        x === -step ? bctx.moveTo(x, y) : bctx.lineTo(x, y);
+      }
+      bctx.stroke();
+    }
+  }
+
+  /* ---------------- cursor trail (small, tapered ribbon) ---------------- */
+  const trail = (finePointer && !reduce) ? (() => {
+    const c = document.getElementById('trail');
+    const ctx = c.getContext('2d');
+    const N = 18;
+    const nodes = Array.from({ length: N }, () => ({ x: pointer.x, y: pointer.y }));
+    return {
+      resize() { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); },
+      reset(x, y) { nodes.forEach((n) => { n.x = x; n.y = y; }); },
+      draw() {
+        nodes[0].x = pointer.x; nodes[0].y = pointer.y;
+        let len = 0;
+        for (let i = 1; i < N; i++) {
+          const n = nodes[i], p = nodes[i - 1];
+          n.x += (p.x - n.x) * 0.42; n.y += (p.y - n.y) * 0.42;
+          len += Math.abs(p.x - n.x) + Math.abs(p.y - n.y);
+        }
+        ctx.clearRect(0, 0, W, H);
+        if (len < 2 || !pointer.seen) return;
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        for (let i = 0; i < N - 2; i++) {
+          const a = nodes[i], b = nodes[i + 1], c2 = nodes[i + 2];
+          const k = 1 - i / (N - 2);
+          ctx.strokeStyle = `rgba(238,236,231,${(0.9 * k).toFixed(3)})`;
+          ctx.lineWidth = 0.4 + 2.2 * k;            // max ~2.6px — subtle
+          ctx.beginPath();
+          ctx.moveTo((a.x + b.x) / 2, (a.y + b.y) / 2);
+          ctx.quadraticCurveTo(b.x, b.y, (b.x + c2.x) / 2, (b.y + c2.y) / 2);
+          ctx.stroke();
+        }
+      },
+    };
+  })() : null;
+
+  /* ---------------- marquee ---------------- */
+  const track = document.querySelector('.marquee-track');
+  let mx = 0, groupW = 0, lastScroll = scrollY, vel = 0;
+  if (track) {
+    const group = track.querySelector('.marquee-group');
+    for (let i = 0; i < 3; i++) track.appendChild(group.cloneNode(true));
+    const measure = () => { groupW = group.getBoundingClientRect().width; };
+    measure(); addEventListener('resize', measure);
+    if (document.fonts) document.fonts.ready.then(measure);
+  }
+
+  /* ---------------- main loop ---------------- */
+  const readout = document.querySelector('[data-readout]');
+  let last = performance.now(), running = false;
+  function frame(now) {
+    if (!running) return;
+    const dt = Math.min(64, now - last); last = now;
+
+    sp.x = lerp(sp.x, pointer.x, 0.08);
+    sp.y = lerp(sp.y, pointer.y, 0.08);
+    sp.f = lerp(sp.f, pointer.active ? 1 : 0, 0.04);
+    drawBg(now);
+    if (glow) {
+      glow.style.setProperty('--gx', ((sp.x - W / 2) * 0.12).toFixed(1) + 'px');
+      glow.style.setProperty('--gy', ((sp.y - H * 0.42) * 0.12).toFixed(1) + 'px');
+    }
+    if (trail) trail.draw();
+    if (readout && pointer.seen) {
+      readout.textContent = `X ${String(Math.round(pointer.x)).padStart(4, '0')} · Y ${String(Math.round(pointer.y + scrollY)).padStart(4, '0')}`;
+    }
+    if (track && groupW) {
+      const s = scrollY; vel = lerp(vel, s - lastScroll, 0.1); lastScroll = s;
+      mx -= (0.045 + Math.min(Math.abs(vel) * 0.02, 0.6)) * dt;
+      if (mx <= -groupW) mx += groupW;
+      track.style.transform = `translate3d(${mx.toFixed(2)}px,0,0)`;
+    }
+    requestAnimationFrame(frame);
+  }
+  function start() { if (running || reduce) return; running = true; last = performance.now(); requestAnimationFrame(frame); }
+  function stop() { running = false; }
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  addEventListener('resize', resizeBg);
+  resizeBg();
+  if (reduce) drawBg(0); else start();
+
+  /* ---------------- nav: scrolled state + current section ---------------- */
+  const nav = document.getElementById('nav');
+  const navLabel = document.querySelector('.nav-section');
+  const navLinks = [...document.querySelectorAll('.nav-links a')];
+  const waFloat = document.querySelector('.wa-float');
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', scrollY > 24);
+    const nearEnd = scrollY + innerHeight > document.documentElement.scrollHeight - innerHeight * 0.55;
+    if (waFloat) waFloat.classList.toggle('show', scrollY > innerHeight * 0.6 && !nearEnd);
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  const sections = [...document.querySelectorAll('[data-label]')];
+  const secIO = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      if (navLabel) navLabel.textContent = e.target.dataset.label;
+      navLinks.forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + e.target.id)));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach((s) => secIO.observe(s));
+
+  /* ---------------- mobile menu ---------------- */
+  const menu = document.getElementById('menu');
+  const toggle = document.querySelector('.nav-toggle');
+  const closeBtn = menu.querySelector('.menu-close');
+  const openMenu = () => { menu.hidden = false; toggle.setAttribute('aria-expanded', 'true'); body.style.overflow = 'hidden'; closeBtn.focus(); };
+  const closeMenu = (refocus = true) => { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); body.style.overflow = ''; if (refocus) toggle.focus(); };
+  toggle.addEventListener('click', openMenu);
+  closeBtn.addEventListener('click', () => closeMenu());
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => closeMenu(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) closeMenu(); });
+
+  /* ---------------- scroll reveals ---------------- */
+  const revealEls = document.querySelectorAll('[data-reveal],[data-reveal-lines],.footer-wordmark');
+  if (reduce || !('IntersectionObserver' in window)) {
+    revealEls.forEach((el) => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach((el) => io.observe(el));
+  }
+
+  /* ---------------- live clocks: Jakarta (WIB) & Bali (WITA) ---------------- */
+  const clocks = document.querySelectorAll('[data-clock]');
+  const fmt = (tz) => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: tz }).format(new Date());
+  const tick = () => { const s = `JKT ${fmt('Asia/Jakarta')} WIB · BALI ${fmt('Asia/Makassar')} WITA`; clocks.forEach((c) => { c.textContent = s; }); };
+  tick(); setInterval(tick, 15000);
+
+  /* ---------------- magnetic buttons ---------------- */
+  if (finePointer && !reduce) {
+    document.querySelectorAll('[data-magnetic]').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - (r.left + r.width / 2)) / r.width;
+        const y = (e.clientY - (r.top + r.height / 2)) / r.height;
+        el.style.transform = `translate(${(x * 10).toFixed(1)}px,${(y * 8).toFixed(1)}px)`;
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+  }
+})();
+
+</script>
+</body>
+</html>
